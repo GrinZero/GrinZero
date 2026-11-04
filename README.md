@@ -20,7 +20,7 @@
 
 ### Hi guys 👋
 
-- 🌱 I focus on react and more front-end knowledge
+- 🌱 I focus on agent and more ai-native knowledge
 - 📫 How to reach me: bugyaluwang@qq.com
 - 📚 blog: https://juejin.cn/user/1645288319627576/posts
 - 📄 about me: [https://bugyaluwang.vercel.app/](https://bugyaluwang.vercel.app/)
