@@ -1,50 +1,52 @@
 ## Hi, I'm GrinZero 👋
 
-I maintain [**node-network-devtools**](https://github.com/GrinZero/node-network-devtools) and contribute to the **Node.js Network Inspector**. npm recorded [**1,016,625 downloads of node-network-devtools**](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/node-network-devtools) from December 2025 through November 2026.
+I created and maintain [**node-network-devtools**](https://github.com/GrinZero/node-network-devtools) so developers can inspect outbound Node.js requests in Chrome DevTools. I'm its primary maintainer. I shared the prototype in the [first Node.js network inspection PR](https://github.com/nodejs/node/pull/53593#issuecomment-2191963009) and later [added HTTP request body inspection to Node.js core](https://github.com/nodejs/node/pull/64369).
 
-| Project | My work | Status |
+The two npm packages I maintain, **node-network-devtools** and **dpdm-fast**, recorded **2.88M combined downloads** from December 2025 through November 2026.
+
+[node-network-devtools](https://github.com/GrinZero/node-network-devtools) · [Docs](https://grinzero.github.io/node-network-devtools/) · [Website](https://bugyaluwang.vercel.app/) · [Writing in Chinese](https://juejin.cn/user/1645288319627576/posts) · [Merged Upstream PRs](https://github.com/search?q=author%3AGrinZero+is%3Apr+is%3Amerged+is%3Apublic+-user%3AGrinZero&type=pullrequests) · [Email](mailto:bugyaluwang@qq.com)
+
+| Role / Area | Project & work | Status & evidence |
 | --- | --- | --- |
-| Node.js core | [Enabled inspection of HTTP text request bodies](https://github.com/nodejs/node/pull/64369) | [v27 alpha](https://github.com/nodejs/node/blob/e3f4eb22b868d343fac2114f60da3f41755fbe21/doc/changelogs/CHANGELOG_V27.md#L125) |
-| Node.js core | [Fixed duplicated hosts in absolute URLs](https://github.com/nodejs/node/pull/62955) | [v26.1.0](https://github.com/nodejs/node/blob/e3f4eb22b868d343fac2114f60da3f41755fbe21/doc/changelogs/CHANGELOG_V26.md#L3408) |
-| Node.js & Undici | [Trace WebSocket handshakes and frames](https://github.com/nodejs/node/pull/68159) using [new diagnostic events](https://github.com/nodejs/undici/pull/6369) | Draft integration · [DevTools demo](https://github.com/nodejs/node/pull/68159#issuecomment-7588615365) |
-| Chromium Inspector Protocol | [Found a timestamp precision bug](https://issues.chromium.org/issues/596263616) in the reference JSON writer | [Patch submitted](https://chromium-review.googlesource.com/c/deps/inspector_protocol/+/8972956) |
-
-[Website](https://bugyaluwang.vercel.app/) · [Writing in Chinese](https://juejin.cn/user/1645288319627576/posts) · [Email](mailto:bugyaluwang@qq.com) · [More contributions](https://github.com/search?q=author%3AGrinZero+is%3Apr+is%3Amerged+is%3Apublic+-user%3AGrinZero&type=pullrequests)
-
-### From a working prototype to Node.js core
-
-In June 2024, I [shared a working version of node-network-devtools](https://github.com/nodejs/diagnostics/issues/75#issuecomment-2148974505) with the Node.js Diagnostics Working Group. It intercepted HTTP calls and spoke the Chrome DevTools Protocol so the Network panel could show traffic from a Node.js app. Three weeks later, when @cola119 opened the first native implementation PR, I [shared how I captured request bodies and traced requests back to source](https://github.com/nodejs/node/pull/53593#issuecomment-2191963009). [The author invited further input](https://github.com/nodejs/node/pull/53593#issuecomment-2194004312).
-
-One [problem I raised in 2024](https://github.com/nodejs/node/pull/53593#issuecomment-2272550120) came back when I added request bodies to Node.js. **Where did this request start, and what did it send?** The call stack is available when the app creates the request. The body may arrive later, across several writes. [My patch](https://github.com/nodejs/node/commit/57ec13bc10) saves the original stack at creation and waits until it knows whether a body exists before notifying DevTools. That preserves the call site even when the app writes the body asynchronously.
-
-[How the original CDP server worked](https://bugyaluwang.vercel.app/writing/devtools-node-cdp-server/)
-
-While [testing WebSocket handshakes](https://github.com/nodejs/node/pull/62933#discussion_r4898976803), I saw a timestamp jump by 4,175.877 seconds. I reproduced the problem outside Node.js and traced it to the six significant digits used by the reference JSON writer.
-
-**Next steps**
-
-- Follow up on the Chromium review and verify that handshake timestamps survive a round trip through the updated library in Node.js.
-- If the Undici changes land in Node.js, remove the temporary dependency from my draft and recheck text and binary frames in DevTools.
+| **Primary Maintainer** | [**node-network-devtools**](https://github.com/GrinZero/node-network-devtools): Chrome DevTools Network panel for Node.js (native + legacy backends, CLI, HAR, replay, mock) | [1,016,625 npm downloads](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/node-network-devtools) (Dec 2025–Nov 2026) · [27 releases](https://github.com/GrinZero/node-network-devtools/releases) · [v2.0.0](https://github.com/GrinZero/node-network-devtools/releases/tag/v2.0.0) |
+| **Primary Maintainer** | [**dpdm-fast**](https://github.com/GrinZero/dpdm-fast): Rust port of `dpdm` for detecting circular dependencies in TypeScript projects | [1,860,695 npm downloads](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/dpdm-fast) (Dec 2025–Nov 2026) · [Adopted by LobeHub](https://github.com/lobehub/lobehub/pull/4389) |
+| **Node.js Core** | [Enabled inspection of HTTP text request bodies](https://github.com/nodejs/node/pull/64369) · [Fixed duplicated hosts in absolute URLs](https://github.com/nodejs/node/pull/62955) | Shipped in [v27 alpha](https://github.com/nodejs/node/blob/e3f4eb22b868d343fac2114f60da3f41755fbe21/doc/changelogs/CHANGELOG_V27.md#L125) & [v26.1.0](https://github.com/nodejs/node/blob/e3f4eb22b868d343fac2114f60da3f41755fbe21/doc/changelogs/CHANGELOG_V26.md#L3408) |
+| **Node.js & Undici** | [Built-in WebSocket inspection](https://github.com/nodejs/node/pull/68159) via [Undici diagnostic channels](https://github.com/nodejs/undici/pull/6369) · [HTTP upgrade inspection](https://github.com/nodejs/node/pull/62933) | Open PRs, including a draft · [DevTools demo](https://github.com/nodejs/node/pull/68159#issuecomment-7588615365) |
+| **Chromium Inspector Protocol** | [Reported 6-significant-digit timestamp precision bug](https://issues.chromium.org/issues/596263616) in the reference JSON writer | [Patch submitted](https://chromium-review.googlesource.com/c/deps/inspector_protocol/+/8972956) |
 
 ### Maintaining node-network-devtools
 
-I released [v2](https://github.com/GrinZero/node-network-devtools/releases/tag/v2.0.0) in December 2026.
+I started building `node-network-devtools` in May 2024. Since then, the project has had [27 releases](https://github.com/GrinZero/node-network-devtools/releases), including [v2.0.0](https://github.com/GrinZero/node-network-devtools/releases/tag/v2.0.0) in December 2026.
 
-[RSSHub used my package](https://github.com/DIYgod/RSSHub/pull/17308) in development from November 2024 until it [switched to native inspection](https://github.com/DIYgod/RSSHub/commit/6886ddff36ad3ba4bd3da265a26c1379a6783dfe) in December 2026. I maintain both a native backend and a compatibility backend for older Node.js versions and features like WebSocket frame inspection.
+I maintain two backends in v2. The CLI (`npx nnd dev`) uses Node’s native inspector when available. The compatibility backend supports Node.js 18.18 and later and adds WebSocket frame inspection, Fetch SSE messages, and request mocking. Both backends support session recording, HAR export, and replay.
 
-Before shipping v2, I [fixed a regression](https://github.com/GrinZero/node-network-devtools/pull/66) where requests from a Koa app using its own copy of Undici never appeared in the Network panel. I verified the fix in Chrome and published [results from 76 DevTools checks across five Node.js major versions](https://github.com/GrinZero/node-network-devtools/blob/508352b8ef9a6935c5926a10fd5af055f66c396a/docs/test-evidence/v2/devtools-fixes/README.md).
+- **Real-world adoption:** [RSSHub integrated `node-network-devtools`](https://github.com/DIYgod/RSSHub/pull/17308) in its development workflow for two years (Nov 2024–Dec 2026) before [migrating to Node's native inspector](https://github.com/DIYgod/RSSHub/commit/6886ddff36ad3ba4bd3da265a26c1379a6783dfe).
+- **Cross-version regression testing:** Before releasing v2, I [fixed a regression](https://github.com/GrinZero/node-network-devtools/pull/66) where requests from a Koa app bundling its own copy of Undici disappeared from the Network panel, and verified the release in Chrome with [76 DevTools checks across five Node.js major versions](https://github.com/GrinZero/node-network-devtools/blob/508352b8ef9a6935c5926a10fd5af055f66c396a/docs/test-evidence/v2/devtools-fixes/README.md).
+- **Issue triage & upstream escalation:** When a Next.js user [reported a DevTools protocol error](https://github.com/GrinZero/node-network-devtools/issues/40), I [raised it upstream with Chromium](https://github.com/GrinZero/node-network-devtools/issues/40#issuecomment-2939182056), and [shipped a fix in v1.0.27](https://github.com/GrinZero/node-network-devtools/issues/40#issuecomment-2986448608).
+- **Community PR stewardship:** The project has merged [11 pull requests from 5 external contributors](https://github.com/GrinZero/node-network-devtools/pulls?q=is%3Apr+is%3Amerged+-author%3AGrinZero), including [Server-Sent Events support](https://github.com/GrinZero/node-network-devtools/pull/60), [WebSocket inspection](https://github.com/GrinZero/node-network-devtools/pull/19), and [cookie capture](https://github.com/GrinZero/node-network-devtools/pull/32).
 
-When a Next.js user [reported a DevTools error](https://github.com/GrinZero/node-network-devtools/issues/40), I [raised it with Chromium](https://github.com/GrinZero/node-network-devtools/issues/40#issuecomment-2939182056) and [shipped a fix in v1.0.27](https://github.com/GrinZero/node-network-devtools/issues/40#issuecomment-2986448608). I also [reviewed and merged a contributor's Server-Sent Events support](https://github.com/GrinZero/node-network-devtools/pull/60).
+### From a userland tool to Node.js core & Chromium
 
-### More of my work
+Maintaining `node-network-devtools` in userland surfaced edge cases across HTTP clients, Chrome DevTools Protocol (CDP), and runtimes that I have worked to fix upstream:
 
-- [**dpdm-fast**](https://github.com/GrinZero/dpdm-fast) · A Rust port of [dpdm](https://github.com/acrazing/dpdm) for finding circular dependencies in TypeScript projects. [LobeHub adopted it to speed up linting](https://github.com/lobehub/lobehub/pull/4389). [1.86M npm downloads](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/dpdm-fast) from December 2025 through November 2026.
-- [**Super LOOI**](https://github.com/GrinZero/super-looi) · Turns a phone into a voice-enabled desk companion with an on-device agent, Linux tools, and Bluetooth control of a LOOI dock.
-- [**Open Game Studio**](https://github.com/GrinZero/open-game-studio) · A local workspace for building games with Codex. It includes a visual canvas for organizing assets and iterating on characters.
+1. **Early design input (2024):** In June 2024, I [shared a working prototype of `node-network-devtools`](https://github.com/nodejs/diagnostics/issues/75#issuecomment-2148974505) with the Node.js Diagnostics Working Group. Three weeks later, when `@cola119` opened the first native implementation PR, I [shared how I captured request bodies and traced requests back to source](https://github.com/nodejs/node/pull/53593#issuecomment-2191963009), and [was invited to contribute further input](https://github.com/nodejs/node/pull/53593#issuecomment-2194004312). ([How the original CDP server worked](https://bugyaluwang.vercel.app/writing/devtools-node-cdp-server/))
+2. **Async request bodies in Node.js core:** One [problem I raised in 2024](https://github.com/nodejs/node/pull/53593#issuecomment-2272550120) returned when I implemented built-in HTTP request body inspection: the original call stack needs to be saved when the request is created, because the app may write the body asynchronously. [My patch](https://github.com/nodejs/node/commit/57ec13bc10) records the original stack at creation and waits until body presence is known before notifying DevTools, preserving call sites in [Node.js v27 alpha](https://github.com/nodejs/node/pull/64369).
+3. **WebSocket tracing & Chromium precision bug:** While [testing WebSocket handshakes](https://github.com/nodejs/node/pull/62933#discussion_r4898976803), I hit a 4,175.877-second timestamp jump, reproduced it outside Node.js, traced it to six-significant-digit formatting in Chromium's reference JSON writer, [filed the bug](https://issues.chromium.org/issues/596263616), and [submitted a patch](https://chromium-review.googlesource.com/c/deps/inspector_protocol/+/8972956).
 
-### How I work
+**Active upstream follow-ups**
 
-I use [Orca](https://github.com/stablyai/orca) to coordinate coding agents in my own workflow. I'm especially interested in how agents can reproduce bugs and verify fixes in the tools people actually use.
+- Follow up on the Chromium Inspector Protocol review and verify handshake timestamps survive a round trip through the updated library in Node.js.
+- Land [Undici WebSocket diagnostics channels](https://github.com/nodejs/undici/pull/6369) into Node.js, remove the temporary dependency from [my Node.js WebSocket draft](https://github.com/nodejs/node/pull/68159), and re-verify text and binary frames in Chrome DevTools.
+
+### Other open-source work
+
+- [**dpdm-fast**](https://github.com/GrinZero/dpdm-fast) · Rust port of [dpdm](https://github.com/acrazing/dpdm) for fast circular-dependency checks in TypeScript projects ([1.86M npm downloads](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/dpdm-fast) from Dec 2025–Nov 2026, [adopted by LobeHub](https://github.com/lobehub/lobehub/pull/4389)).
+- **Broader upstream contributions** · [28 merged PRs](https://github.com/search?q=author%3AGrinZero+is%3Apr+is%3Amerged+is%3Apublic+-user%3AGrinZero&type=pullrequests) across external projects including [longbridge/nsh](https://github.com/longbridge/nsh/pulls?q=is%3Apr+author%3AGrinZero+is%3Amerged) (8 merged PRs covering iOS/Android dev host and Rust watcher behavior), [expo/expo](https://github.com/expo/expo/pull/30207), [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub/pull/17308), and [lobehub/lobehub](https://github.com/lobehub/lobehub/pull/4389).
+- **Developer & AI agent tooling** · [**Open Game Studio**](https://github.com/GrinZero/open-game-studio) (local game production workbench for Codex with visual canvases and MCP Apps), [**tripo-studio-plugin**](https://github.com/GrinZero/tripo-studio-plugin) (Codex plugin for 3D asset generation and Blender workflows), and [**Super LOOI**](https://github.com/GrinZero/super-looi) (on-device voice & Linux-tool AI desk companion).
+
+### How I maintain & verify
+
+I use [Orca](https://github.com/stablyai/orca) and coding agents in my maintenance workflow to reproduce issues, run multi-version compatibility checks, and validate releases. I'm focused on verifying fixes inside the real tools developers use, like live Chrome DevTools sessions across Node.js major versions.
 
 <details>
 <summary>GitHub stats</summary>
