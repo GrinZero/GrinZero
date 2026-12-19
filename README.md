@@ -10,11 +10,24 @@ While debugging a POST request, I could see the request in the Network panel, bu
 
 I [added support for inspecting text request bodies](https://github.com/nodejs/node/pull/64369) in Node.js core. I also [fixed a case where the inspector displayed the host twice](https://github.com/nodejs/node/pull/62955) when a client supplied an absolute URL.
 
+### What I'm working on upstream
+
+**WebSocket inspection in Node.js.** I want to see where a socket was created, how the handshake went, and which frames crossed the wire. I'm working on [HTTP/1.1 upgrades](https://github.com/nodejs/node/pull/62933) and the [built-in WebSocket client](https://github.com/nodejs/node/pull/68159). The latter is a draft that depends on [five new diagnostic events I proposed in Undici](https://github.com/nodejs/undici/pull/6369). I [tested the Node.js draft and Undici patch together in Chrome DevTools](https://github.com/nodejs/node/pull/68159#issuecomment-7588615365).
+
+**A timestamp that jumped by over an hour.** While [testing WebSocket handshakes](https://github.com/nodejs/node/pull/62933#discussion_r4898976803), I found that a timestamp shifted by 4,175.877 seconds after serialization. I reproduced it outside Node.js and traced it to the six-digit precision of the reference JSON writer in Chromium's Inspector Protocol library. I [reported the bug](https://issues.chromium.org/issues/596263616) and [submitted a fix with regression tests](https://chromium-review.googlesource.com/c/deps/inspector_protocol/+/8972956).
+
+**Next steps**
+
+- Follow up on the Chromium review and verify that handshake timestamps survive a round trip through the updated library in Node.js.
+- If the Undici changes land in Node.js, remove the temporary dependency from my draft and recheck text and binary frames in DevTools.
+
+### Maintaining node-network-devtools
+
 [RSSHub used my package](https://github.com/DIYgod/RSSHub/pull/17308) in development from November 2024 until it [switched to native inspection](https://github.com/DIYgod/RSSHub/commit/6886ddff36ad3ba4bd3da265a26c1379a6783dfe) in December 2026. In [v2](https://github.com/GrinZero/node-network-devtools/releases/tag/v2.0.0), I maintain both a native backend and a compatibility backend for older Node.js versions and features like WebSocket frame inspection.
 
 Before shipping v2, I [fixed a regression](https://github.com/GrinZero/node-network-devtools/pull/66) where requests from a Koa app using its own copy of Undici never appeared in the Network panel. I verified the fix in Chrome and published [results from 76 DevTools checks across five Node.js major versions](https://github.com/GrinZero/node-network-devtools/blob/508352b8ef9a6935c5926a10fd5af055f66c396a/docs/test-evidence/v2/devtools-fixes/README.md).
 
-I also [triage user reports](https://github.com/GrinZero/node-network-devtools/issues/40) and [review and merge contributions like Server-Sent Events support](https://github.com/GrinZero/node-network-devtools/pull/60).
+When a Next.js user [reported a DevTools error](https://github.com/GrinZero/node-network-devtools/issues/40), I [raised it with Chromium](https://github.com/GrinZero/node-network-devtools/issues/40#issuecomment-2939182056) and [shipped a fix in v1.0.27](https://github.com/GrinZero/node-network-devtools/issues/40#issuecomment-2986448608). I also [reviewed and merged a contributor's Server-Sent Events support](https://github.com/GrinZero/node-network-devtools/pull/60).
 
 ### More of my work
 
