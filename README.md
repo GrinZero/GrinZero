@@ -11,9 +11,13 @@ I maintain [**node-network-devtools**](https://github.com/GrinZero/node-network-
 
 [Website](https://bugyaluwang.vercel.app/) · [Writing in Chinese](https://juejin.cn/user/1645288319627576/posts) · [Email](mailto:bugyaluwang@qq.com) · [More contributions](https://github.com/search?q=author%3AGrinZero+is%3Apr+is%3Amerged+is%3Apublic+-user%3AGrinZero&type=pullrequests)
 
-### Why I work on the inspector
+### From a working prototype to Node.js core
 
-While debugging a POST request, I could see the request in the Network panel, but I couldn't see what I'd sent. I traced it to Node.js. The built-in `http` and `https` clients weren't passing the request body to the inspector. My patch lets DevTools show text request bodies for those clients.
+In June 2024, I [shared a working version of node-network-devtools](https://github.com/nodejs/diagnostics/issues/75#issuecomment-2148974505) with the Node.js Diagnostics Working Group. It intercepted HTTP calls and spoke the Chrome DevTools Protocol so the Network panel could show traffic from a Node.js app. Three weeks later, when @cola119 opened the first native implementation PR, I [shared how I captured request bodies and traced requests back to source](https://github.com/nodejs/node/pull/53593#issuecomment-2191963009). [The author invited further input](https://github.com/nodejs/node/pull/53593#issuecomment-2194004312).
+
+One [problem I raised in 2024](https://github.com/nodejs/node/pull/53593#issuecomment-2272550120) came back when I added request bodies to Node.js. **Where did this request start, and what did it send?** The call stack is available when the app creates the request. The body may arrive later, across several writes. [My patch](https://github.com/nodejs/node/commit/57ec13bc10) saves the original stack at creation and waits until it knows whether a body exists before notifying DevTools. That preserves the call site even when the app writes the body asynchronously.
+
+[How the original CDP server worked](https://bugyaluwang.vercel.app/writing/devtools-node-cdp-server/)
 
 While [testing WebSocket handshakes](https://github.com/nodejs/node/pull/62933#discussion_r4898976803), I saw a timestamp jump by 4,175.877 seconds. I reproduced the problem outside Node.js and traced it to the six significant digits used by the reference JSON writer.
 
