@@ -54,8 +54,8 @@ I use [Orca](https://github.com/stablyai/orca) and coding agents in my maintenan
 <div align="center">
 <a href="https://ghfind.com/u/grinzero?ref=badge">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ghfind.com/api/card/mini/grinzero?variant=radar&theme=dark&lang=zh" />
-    <img src="https://ghfind.com/api/card/mini/grinzero?variant=radar&theme=light&lang=zh" alt="GitHub Roast score card" width="720" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://ghfind.com/api/card/mini/grinzero?variant=radar&theme=dark&lang=en" />
+    <img src="https://ghfind.com/api/card/mini/grinzero?variant=radar&theme=light&lang=en" alt="GitHub Roast score card" width="720" />
   </picture>
 </a>
 </div>
