@@ -1,24 +1,26 @@
 ## Hi, I'm GrinZero 👋
 
-I build developer tools and on-device AI agents. I often end up working on the runtime behind a tool I use.
+I built [**node-network-devtools**](https://github.com/GrinZero/node-network-devtools) to see outbound Node.js requests in Chrome DevTools. I'm its primary maintainer. npm recorded [**1,016,625 downloads**](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/node-network-devtools) from December 2025 through November 2026.
 
 [Website](https://bugyaluwang.vercel.app/) · [Writing in Chinese](https://juejin.cn/user/1645288319627576/posts) · [Email](mailto:bugyaluwang@qq.com)
 
 ### From Chrome DevTools to Node.js core
 
-I wanted to see the requests my Node.js apps were making in the same Network panel I used for browser debugging. That led me to build [**node-network-devtools**](https://github.com/GrinZero/node-network-devtools), which [RSSHub uses in development](https://github.com/DIYgod/RSSHub/pull/17308).
+While debugging a POST request, I could see the request in the Network panel, but I couldn't see what I'd sent. I traced it to Node.js. The built-in `http` and `https` clients weren't passing the request body to the inspector.
 
-Two of my changes landed in the **Node.js Network Inspector**. I [fixed how it handles absolute URLs](https://github.com/nodejs/node/pull/62955) and [added support for inspecting HTTP request bodies](https://github.com/nodejs/node/pull/64369).
+I [added support for inspecting text request bodies](https://github.com/nodejs/node/pull/64369) in Node.js core. I also [fixed a case where the inspector displayed the host twice](https://github.com/nodejs/node/pull/62955) when a client supplied an absolute URL.
 
-Today I maintain [two backends](https://github.com/GrinZero/node-network-devtools/releases/tag/v2.0.0) so developers can use the native inspector where available and still debug older Node.js apps. I [check for regressions in Chrome DevTools](https://github.com/GrinZero/node-network-devtools/pull/66) and [work with contributors on features like SSE](https://github.com/GrinZero/node-network-devtools/pull/60).
+[RSSHub used my package](https://github.com/DIYgod/RSSHub/pull/17308) in development from November 2024 until it [switched to native inspection](https://github.com/DIYgod/RSSHub/commit/6886ddff36ad3ba4bd3da265a26c1379a6783dfe) in December 2026. In [v2](https://github.com/GrinZero/node-network-devtools/releases/tag/v2.0.0), I maintain both a native backend and a compatibility backend for older Node.js versions and features like WebSocket frame inspection.
+
+Before shipping v2, I [fixed a regression](https://github.com/GrinZero/node-network-devtools/pull/66) where requests from a Koa app using its own copy of Undici never appeared in the Network panel. I verified the fix in Chrome and published [results from 76 DevTools checks across five Node.js major versions](https://github.com/GrinZero/node-network-devtools/blob/508352b8ef9a6935c5926a10fd5af055f66c396a/docs/test-evidence/v2/devtools-fixes/README.md).
+
+I also [triage user reports](https://github.com/GrinZero/node-network-devtools/issues/40) and [review and merge contributions like Server-Sent Events support](https://github.com/GrinZero/node-network-devtools/pull/60).
 
 ### More of my work
 
-- [**dpdm-fast**](https://github.com/GrinZero/dpdm-fast) · A Rust port of [dpdm](https://github.com/acrazing/dpdm) for finding circular dependencies in TypeScript projects. [LobeHub adopted it to speed up linting](https://github.com/lobehub/lobehub/pull/4389).
+- [**dpdm-fast**](https://github.com/GrinZero/dpdm-fast) · A Rust port of [dpdm](https://github.com/acrazing/dpdm) for finding circular dependencies in TypeScript projects. [LobeHub adopted it to speed up linting](https://github.com/lobehub/lobehub/pull/4389). [1.86M npm downloads](https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/dpdm-fast) from December 2025 through November 2026.
 - [**Super LOOI**](https://github.com/GrinZero/super-looi) · Turns a phone into a voice-enabled desk companion with an on-device agent, Linux tools, and Bluetooth control of a LOOI dock.
 - [**Open Game Studio**](https://github.com/GrinZero/open-game-studio) · A local workspace for building games with Codex. It includes a visual canvas for organizing assets and iterating on characters.
-
-From January through November 2026, npm recorded [905k downloads of node-network-devtools](https://api.npmjs.org/downloads/point/2026-01-01:2026-11-30/node-network-devtools) and [1.72M downloads of dpdm-fast](https://api.npmjs.org/downloads/point/2026-01-01:2026-11-30/dpdm-fast).
 
 ### How I work
 
